@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search in an Array</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: rgb(20, 136, 198);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #c5cba2;
+        }
+
+        input {
+            padding: 8px;
+            width: 200px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 9px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            padding: 5px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .item {
+            display: inline-block;
+            margin: 5px;
+            padding: 5px;
+        }
+
+        @media (max-width: 500px) {
+            input {
+                width: 60%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h3>3. Search in an Array</h3>
+
+    <input type="text" id="searchInput"
+           placeholder="Enter a name">
+
+    <button onclick="searchArray()">Search</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+    let cars = [
+        "Audi",
+        "BMW",
+        "Toyota",
+        "Honda",
+        "Mercedes",
+        "Tata",
+        "Hyundai",
+        "Defender",
+        "Land Rover",
+        "Jaguar",
+    ];
+
+    function searchArray() {
+
+        let searchValue = document
+            .getElementById("searchInput")
+            .value.trim();
+
+        let result = document.getElementById("result");
+
+        result.innerHTML = "";
+
+        if (searchValue === "") {
+            result.innerHTML = "Please enter a value.";
+            return;
+        }
+
+        let found = cars.find(car =>
+            car.toLowerCase() === searchValue.toLowerCase()
+        );
+
+        if (found) {
+            result.innerHTML =
+                '<p class="highlight">' + found + '</p>';
+        } else {
+            result.innerHTML = "<p>No matches found</p>";
+        }
+    }
+
+</script>
+
+</body>
+</html>

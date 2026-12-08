@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #1b925b;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 550px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        input {
+            padding: 8px;
+        }
+
+        button {
+            background: #d8dce1;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        #result {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h3>2. Student Marks Calculator</h3>
+
+        <input type="number" id="marks" placeholder="Enter a mark">
+
+        <button onclick="addMarks()">Add Mark</button>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <button onclick="reset()">Reset</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        let marks = [];
+
+        function addMarks() {
+
+            let m = Number(document.getElementById("marks").value);
+
+            if (document.getElementById("marks").value === "" || m < 0 || m > 100) {
+                alert("Enter marks between 0 and 100");
+                return;
+            }
+
+            marks.push(m);
+
+            document.getElementById("marks").value = "";
+
+            alert("Mark Added Successfully");
+        }
+
+        function calculate() {
+
+            if (marks.length === 0) {
+                alert("Please add marks first");
+                return;
+            }
+
+            let total = 0;
+
+            for (let i = 0; i < marks.length; i++) {
+                total = total + marks[i];
+            }
+
+            let average = total / marks.length;
+
+            let highest = Math.max(...marks);
+
+            let lowest = Math.min(...marks);
+
+            document.getElementById("result").innerHTML =
+                "Total Marks: " + total + "<br>" +
+                "Average Marks: " + average.toFixed(2) + "<br>" +
+                "Highest Mark: " + highest + "<br>" +
+                "Lowest Mark: " + lowest;
+        }
+
+        function reset() {
+
+            marks = [];
+
+            document.getElementById("marks").value = "";
+
+            document.getElementById("result").innerHTML = "";
+
+        }
+
+    </script>
+
+</body>
+</html>

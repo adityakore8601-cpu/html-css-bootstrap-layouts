@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List Manager</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 8px;
+        }
+
+        input {
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px;
+            background: #340507;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        li {
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h3>1. To-Do List Manager</h3>
+
+        <input type="text" id="task" placeholder="Enter a task">
+
+        <button onclick="addTask()">Add Task</button>
+
+        <button onclick="clearAll()">Clear All</button>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script>
+
+        let tasks = [];
+
+        function addTask() {
+
+            let task = document.getElementById("task").value;
+
+            if (task === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            tasks.push(task);
+
+            displayTasks();
+
+            document.getElementById("task").value = "";
+        }
+
+        function displayTasks() {
+
+            let list = document.getElementById("taskList");
+
+            list.innerHTML = "";
+
+            tasks.forEach(function(task, index) {
+
+                let li = document.createElement("li");
+
+                li.innerHTML = task +
+                ' <button onclick="deleteTask(' + index + ')">Delete</button>';
+
+                list.appendChild(li);
+
+            });
+        }
+
+        function deleteTask(index) {
+
+            tasks.splice(index, 1);
+
+            displayTasks();
+        }
+
+        function clearAll() {
+
+            tasks = [];
+
+            displayTasks();
+        }
+
+    </script>
+
+</body>
+</html>

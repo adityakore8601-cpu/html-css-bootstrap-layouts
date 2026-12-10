@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let username = prompt("Enter your username");
+      let isValid = true;
+      let hasNumber = false;
+      let reason = "";
+
+    
+      if (username.length < 5) {
+        isValid = false;
+        reason = "Username must contain at least 5 characters.";
+      }
+      
+      else if (username.includes(" ")) {
+        isValid = false;
+        reason = "Username must not contain spaces.";
+      }
+
+      else if (
+        !(
+          (username[0] >= "a" && username[0] <= "z") ||
+          (username[0] >= "A" && username[0] <= "Z")
+        )
+      ) {
+        isValid = false;
+        reason = "Username must start with an alphabet.";
+      }
+    
+      else {
+        for (let i = 0; i < username.length; i++) {
+          if (username[i] >= "0" && username[i] <= "9") {
+            hasNumber = true;
+            break;
+          }
+        }
+        if (!hasNumber) {
+          isValid = false;
+          reason = "Username must contain at least one number.";
+        }
+    
+        else if (
+          username[username.length - 1] >= "0" &&
+          username[username.length - 1] <= "9"
+        ) {
+          isValid = false;
+          reason = "Username must not end with a number.";
+        }
+      }
+     
+      if (isValid) {
+        console.log("Valid Username");
+      } else {
+        console.log("Invalid Username");
+        console.log("Reason: " + reason);
+      }
+    </script>
+  </body>
+</html>

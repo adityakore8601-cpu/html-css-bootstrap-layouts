@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let sentence = prompt("Enter a sentence")
+      let totalCharacters = 0;
+      let vowels = 0;
+      let consonants = 0;
+      let spaces = 0;
+      let reverse = "";
+      let longestWord = "";
+      let currentWord = "";
+     
+      for (let i = 0; i < sentence.length; i++) {
+        let ch = sentence[i];
+        let lower = ch.toLowerCase();
+       
+        if (ch !== " ") {
+          totalCharacters++;
+        }
+        
+        if (ch === " ") {
+          spaces++;
+         
+          if (currentWord.length > longestWord.length) {
+            longestWord = currentWord;
+          }
+          currentWord = "";
+        } else {
+          currentWord += ch;
+        }
+        
+        if (lower >= "a" && lower <= "z") {
+          if (
+            lower === "a" ||
+            lower === "e" ||
+            lower === "i" ||
+            lower === "o" ||
+            lower === "u"
+          ) {
+            vowels++;
+          } else {
+            consonants++;
+          }
+        }
+      }
+      
+      if (currentWord.length > longestWord.length) {
+        longestWord = currentWord;
+      }
+     
+      for (let i = sentence.length - 1; i >= 0; i--) {
+        reverse += sentence[i];
+      }
+     
+      console.log("Total Characters:", totalCharacters);
+      console.log("Vowels:", vowels);
+      console.log("Consonants:", consonants);
+      console.log("Spaces:", spaces);
+      console.log("Reverse Sentence:", reverse);
+      console.log("Longest Word:", longestWord);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let customerName = prompt("Enter customer name");
+      let numberOfProducts = Number(prompt("Enter number of products"));
+      let totalAmount = 0;
+      let totalQuantity = 0;
+
+      for (let i = 1; i <= numberOfProducts; i++) {
+        let productName = prompt("Enter product name");
+        let price = Number(prompt("Enter product price"));
+        let quantity = Number(prompt("Enter quantity"));
+        let productTotal = price * quantity;
+        totalAmount += productTotal;
+        totalQuantity += quantity;
+        console.log("Product:", productName);
+        console.log("Price:", price);
+        console.log("Quantity:", quantity);
+        console.log("Product Total:", productTotal);
+      }
+
+     
+      let discount = 0;
+      if (totalAmount >= 10000) {
+        discount = (totalAmount * 15) / 100;
+      } else if (totalAmount >= 5000) {
+        discount = (totalAmount * 10) / 100;
+      } else if (totalAmount >= 1000) {
+        discount = (totalAmount * 5) / 100;
+      }
+
+      
+      let additionalDiscount = 0;
+      if (totalQuantity > 5) {
+        additionalDiscount = 100;
+      }
+
+
+      let finalAmount = totalAmount - discount - additionalDiscount;
+    
+      let customerCategory = "";
+      if (finalAmount > 10000) {
+        customerCategory = "Premium Customer";
+      } else {
+        customerCategory = "Regular Customer";
+      }
+    
+      console.log("---------- BILL SUMMARY ----------");
+      console.log("Customer Name:", customerName);
+      console.log("Total Products:", totalQuantity);
+      console.log("Total Amount: ₹" + totalAmount);
+      console.log("Discount: ₹" + discount);
+      console.log("Additional Discount: ₹" + additionalDiscount);
+      console.log("Final Amount: ₹" + finalAmount);
+      console.log("Customer Category:", customerCategory);
+      console.log("----------------------------------");
+    </script>
+  </body>
+</html>

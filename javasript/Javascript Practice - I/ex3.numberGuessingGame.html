@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+</head>
+<body>
+    <script>
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        let guessedCorrectly = false;
+
+        while (!guessedCorrectly) {
+            let userGuess = prompt("Guess a number between 1 and 100:");
+            attempts++;
+
+            if (userGuess == randomNumber) {
+                console.log(`Congratulations! You've guessed the correct number ${randomNumber} in ${attempts} attempts.`);
+                guessedCorrectly = true;
+            } else if (userGuess < randomNumber) {
+                console.log("Too low! Try again.");
+            } else {
+                console.log("Too high! Try again.");
+            }
+        }
+    </script>
+    
+</body>
+</html>

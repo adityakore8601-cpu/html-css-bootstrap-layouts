@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Count Vowels and Consonants</title>
+</head>
+<body>
+    <script>
+        let str = prompt("Enter a string:");
+        let vowels = 0;
+        let consonants = 0;
+        let cleanedStr = str.replace(/[^a-zA-Z]/g, '').toLowerCase();
+
+        for (let i = 0; i < cleanedStr.length; i++) {
+            let char = cleanedStr[i];
+            if (char === 'a' || char === 'e' || char === 'i' || char === 'o' || char === 'u') {
+                vowels++;
+            } else {
+                consonants++;
+            }
+        }
+
+        console.log("Number of vowels: " + vowels);
+        console.log("Number of consonants: " + consonants);
+    </script>
+</body>
+</html>
